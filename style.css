@@ -1,0 +1,220 @@
+/* ===== Farben: Hier könnt ihr das Aussehen der ganzen Seite ändern ===== */
+:root {
+  --hauptfarbe: #2f4858;   /* dunkles Blau (Menü, Überschriften) */
+  --akzent: #b5651d;       /* Orange-Braun (Links, Akzente) */
+  --hintergrund: #f6f3ee;  /* helles Beige */
+  --karte: #ffffff;
+  --text: #222222;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--hintergrund);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+a { color: var(--akzent); }
+
+/* ===== Kopf / Menü ===== */
+.kopf {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--hauptfarbe);
+  color: #fff;
+}
+.kopf-inhalt {
+  max-width: 1000px; margin: 0 auto; padding: 0.8rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.logo { color: #fff; font-weight: bold; text-decoration: none; font-size: 1.1rem; }
+.menue { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+.menue a { color: #fff; text-decoration: none; font-size: 0.95rem; }
+.menue a:hover { text-decoration: underline; }
+.menue-knopf {
+  display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer;
+}
+
+/* ===== Titelbereich ===== */
+.titel { position: relative; max-height: 70vh; overflow: hidden; }
+.titelbild { width: 100%; height: 70vh; object-fit: cover; display: block; filter: brightness(0.6); }
+.titel-text {
+  position: absolute; inset: auto 0 0 0;
+  max-width: 1000px; margin: 0 auto; padding: 2rem 1rem;
+  color: #fff;
+}
+.titel-text h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 0 0 0.5rem; line-height: 1.2; }
+.klein { font-size: 0.9rem; opacity: 0.9; }
+.titel-bildnachweis { position: absolute; right: 0.6rem; bottom: 0.4rem; margin: 0; font-size: 0.75rem; color: #fff; opacity: 0.85; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+.titel-bildnachweis a { color: #fff; }
+
+/* ===== Inhaltsblöcke ===== */
+main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+.block {
+  background: var(--karte);
+  border-radius: 10px;
+  padding: 1.5rem 1.5rem 1rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.block h2 { color: var(--hauptfarbe); margin-top: 0; }
+.einleitung { font-size: 1.05rem; }
+.autor { font-size: 0.85rem; color: #777; text-align: right; }
+
+/* ===== Aufklappbare Texte ===== */
+details {
+  border: 1px solid #ddd; border-radius: 8px;
+  margin: 0.6rem 0; padding: 0 1rem;
+  background: #fbfaf8;
+}
+summary {
+  cursor: pointer; padding: 0.8rem 0; font-weight: bold; color: var(--hauptfarbe);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸ "; color: var(--akzent); display: inline-block; transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+details[open] { padding-bottom: 0.5rem; }
+
+/* ===== Zeitstrahl ===== */
+.zeitstrahl { list-style: none; padding: 0 0 0 1.5rem; margin: 1rem 0; border-left: 3px solid var(--akzent); }
+.zeitstrahl li { position: relative; margin: 0 0 1rem; }
+.zeitstrahl li::before {
+  content: ""; position: absolute; left: -2.05rem; top: 0.95rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--karte); border: 3px solid var(--akzent);
+}
+.jahr {
+  display: inline-block; background: var(--akzent); color: #fff;
+  border-radius: 4px; padding: 0 0.5rem; margin-right: 0.4rem; font-size: 0.9rem;
+}
+
+/* ===== Vorher / Nachher ===== */
+.vergleich { margin: 1.5rem 0; }
+.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+.paar-bild { position: relative; }
+.paar-bild img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.paar-bild .marke { left: 0.6rem; }
+@media (max-width: 640px) { .paar { grid-template-columns: 1fr; } }
+.vergleich-bild { position: relative; overflow: hidden; border-radius: 8px; --position: 50%; }
+.vergleich-bild img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.vorher-ebene { position: absolute; inset: 0; }
+.vergleich-bild::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--position);
+  width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+.regler {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: ew-resize;
+}
+.marke {
+  position: absolute; top: 0.6rem; background: rgba(0,0,0,0.55); color: #fff;
+  padding: 0.1rem 0.6rem; border-radius: 4px; font-size: 0.85rem; pointer-events: none;
+}
+.marke-links { left: 0.6rem; }
+.marke-rechts { right: 0.6rem; }
+figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4rem; }
+
+/* ===== Quellen ===== */
+.quellen li { margin-bottom: 0.4rem; }
+.hinweis { background: #fff6e5; border-left: 4px solid var(--akzent); padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+
+/* ===== Fußzeile ===== */
+.fuss { text-align: center; padding: 2rem 1rem; color: #666; font-size: 0.9rem; }
+
+/* ===== Handy-Ansicht ===== */
+@media (max-width: 700px) {
+  .menue-knopf { display: block; }
+  .menue { display: none; width: 100%; flex-direction: column; padding-top: 0.5rem; }
+  .menue.offen, .menue.offen-immer { display: flex; }
+  .block { padding: 1rem; }
+}
+
+/* ===== Quellenverweise [1], Faktenkästen, Tabellen ===== */
+a.q { font-size: 0.8em; text-decoration: none; white-space: nowrap; }
+a.q:hover { text-decoration: underline; }
+.fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.fakten div { background: var(--hintergrund); border-radius: 8px; padding: 0.7rem; text-align: center; }
+.fakten strong { display: block; font-size: 1.4rem; color: var(--akzent); }
+.fakten span { font-size: 0.85rem; }
+.tabelle { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #ddd; }
+th { color: var(--hauptfarbe); }
+td:first-child { font-weight: bold; width: 38%; }
+.quellen li:target { background: #fff6e5; }
+
+/* ===== Karten, Kästen, Spalten (Themen 2 und 3) ===== */
+.block h3 { color: var(--hauptfarbe); margin-top: 1.6rem; }
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.karte { background: #fbfaf8; border: 1px solid #e3ddd3; border-top: 4px solid var(--akzent); border-radius: 8px; padding: 0.9rem 1rem; margin: 0; }
+.karte h4 { margin: 0 0 0.4rem; color: var(--hauptfarbe); }
+.karte p { margin: 0; font-size: 0.95rem; }
+.bildkarte { padding: 0; overflow: hidden; }
+.bildkarte img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.karte .bildnachweis { font-size: 0.8rem; color: #777; margin-top: 0.4rem; }
+.bildkarte figcaption { padding: 0.8rem 1rem; }
+.zwei-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.zwei-spalten ul { padding-left: 1.2rem; margin: 0; }
+.kasten { background: var(--hauptfarbe); color: #fff; border-radius: 10px; padding: 1rem 1.3rem; margin: 1.2rem 0; }
+.kasten h3 { color: #fff; margin-top: 0.3rem; }
+.chronik { list-style: none; padding: 0; }
+.chronik li { margin-bottom: 0.6rem; }
+.klein-grau { font-size: 0.85rem; color: #666; }
+
+/* ===== Drehkarten (Persönlichkeiten) ===== */
+.flip-karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.flip { background: none; border: 0; padding: 0; cursor: pointer; perspective: 1000px; aspect-ratio: 4 / 5; font: inherit; color: inherit; text-align: left; }
+.flip:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: 10px; }
+.flip-innen { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.flip.gedreht .flip-innen { transform: rotateY(180deg); }
+.flip-vorne, .flip-hinten { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.flip-vorne img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flip-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.6rem 0.8rem; background: linear-gradient(transparent, rgba(0,0,0,0.75)); color: #fff; font-weight: bold; }
+.flip-hinten { transform: rotateY(180deg); background: var(--hauptfarbe); color: #fff; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.95rem; }
+.flip-hinten strong { font-size: 1.15rem; }
+.flip-hinweis { margin-top: auto; font-size: 0.8rem; background: var(--akzent); align-self: flex-start; padding: 0.1rem 0.5rem; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .flip-innen { transition: none; } }
+.flip-foto { font-size: 0.7rem; opacity: 0.8; }
+.flip-breit { display: block; width: 100%; max-width: 560px; aspect-ratio: 4 / 3; margin: 1rem auto; }
+.mittig { text-align: center; }
+.mittig .flip { text-align: left; }
+.flip-breit .flip-hinten { overflow-y: auto; }
+@media (max-width: 520px) { .flip-breit { aspect-ratio: 3 / 4; } }
+.flip-vorne img.ganz { object-fit: contain; background: #e9e6e0; }
+.unterpunkt { border-top: 2px solid #e3ddd3; margin-top: 1.5rem; padding-top: 0.5rem; }
+.unterpunkt h4 { color: var(--hauptfarbe); margin: 1.4rem 0 0.4rem; }
+.unterpunkt .vergleich { margin-top: 0.4rem; }
+figcaption .bildnachweis { display: block; font-size: 0.8rem; color: #777; margin-top: 0.2rem; }
+/* Hauptüberschriften der vier Themen unterstrichen */
+.block > h2 { text-decoration: underline; text-decoration-color: var(--hauptfarbe); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+/* Little Oktoberfest: Karte im Querformat des Bilds, damit es die Karte ganz ausfüllt */
+.flip-breit.flip-quer { aspect-ratio: 16 / 9; max-width: 720px; }
+.flip-quer .flip-hinten { justify-content: center; }
+@media (max-width: 520px) {
+  .flip-breit.flip-quer { aspect-ratio: 3 / 4; }
+  .flip-quer .flip-vorne { background: linear-gradient(#e4e4e4, #e4e4e4 30%, #5a5a5a 70%, #5a5a5a); }
+  .flip-quer .flip-vorne img { object-fit: contain; }
+}
+/* Thema 1: durchgehender Text mit Bildern links und rechts */
+.abschnitt { display: flow-root; }
+.abschnitt p { text-wrap: pretty; }
+.zeile { display: grid; gap: 1.6rem; align-items: start; }
+.zeile-links { grid-template-columns: 2fr 3fr; }
+.zeile-rechts { grid-template-columns: 1fr 1fr; }
+.zeile .text > p:first-child { margin-top: 0; }
+.bild-links, .bild-rechts { margin: 0.2rem 0 0; }
+.bild-links img, .bild-rechts img { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+/* Karte 1955/1956: Bild etwas größer, Textspalte bleibt gleich breit */
+.zeile-karte { grid-template-columns: calc((100% - 1.6rem) / 2) 1fr; column-gap: 0.8rem; }
+.zeile-karte .bild-rechts { margin-right: -1.2rem; }
+@media (max-width: 700px) {
+  .zeile-links, .zeile-rechts { grid-template-columns: 1fr; }
+  .zeile-karte .bild-rechts { margin-right: 0; }
+  .zeile-rechts .bild-rechts { order: -1; }
+}
